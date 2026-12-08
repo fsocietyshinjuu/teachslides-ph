@@ -1,0 +1,90 @@
+{
+  "name": "teachslides-ph",
+  "productName": "TeachSlides PH",
+  "version": "1.0.0",
+  "description": "AI-powered presentation generator for Philippine secondary school teachers. Create DepEd-aligned lesson decks and export them to PowerPoint or PDF.",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "author": {
+    "name": "Shinjuu",
+    "email": "fsociety.shinjuu@gmail.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/fsocietyshinjuu/teachslides-ph",
+  "scripts": {
+    "dev": "concurrently -k -n VITE,ELECTRON -c cyan,magenta \"vite --port 5173 --strictPort\" \"wait-on tcp:127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "build": "vite build",
+    "start": "electron .",
+    "smoke": "npm run build && cross-env ELECTRON_ENABLE_LOGGING=1 electron . --smoke-test",
+    "icon": "node scripts/make-icon.mjs",
+    "dist": "npm run build && electron-builder --win nsis portable",
+    "dist:dir": "npm run build && electron-builder --dir",
+    "test:generator": "node scripts/test-generator.mjs",
+    "test:export": "node scripts/test-export.mjs"
+  },
+  "build": {
+    "appId": "ph.teachslides.app",
+    "productName": "TeachSlides PH",
+    "copyright": "Copyright © 2026 TeachSlides PH",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer-dist/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "compression": "normal",
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TeachSlides PH",
+      "artifactName": "TeachSlides-PH-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "TeachSlides-PH-Portable-${version}.${ext}",
+      "unpackDirName": "TeachSlidesPH"
+    }
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.2",
+    "wait-on": "^9.5.1"
+  },
+  "dependencies": {
+    "lucide-react": "^1.89.0",
+    "pptxgenjs": "^4.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
