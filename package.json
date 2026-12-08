@@ -20,7 +20,8 @@
     "dist": "npm run build && electron-builder --win nsis portable",
     "dist:dir": "npm run build && electron-builder --dir",
     "test:generator": "node scripts/test-generator.mjs",
-    "test:export": "node scripts/test-export.mjs"
+    "test:export": "node scripts/test-export.mjs",
+    "test:pdf": "electron scripts/test-pdf.cjs"
   },
   "build": {
     "appId": "ph.teachslides.app",

@@ -32,6 +32,9 @@ jobs:
       - name: Check export pipeline
         run: npm run test:export
 
+      - name: Check PDF rendering
+        run: npm run test:pdf
+
       - name: Build renderer
         run: npm run build
 

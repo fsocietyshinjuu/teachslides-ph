@@ -73,6 +73,7 @@ npm run build          # build the renderer into renderer-dist/
 npm run smoke          # build, launch Electron, verify UI + IPC, and exit
 npm run test:generator # exercise every approach at 8, 12, and 20 slides
 npm run test:export    # build a sample PPTX and print HTML
+npm run test:pdf       # render the sample deck through Chromium's PDF engine
 npm run icon           # regenerate build/icon.png and build/icon.ico
 npm run dist           # build NSIS installer + portable exe
 ```
