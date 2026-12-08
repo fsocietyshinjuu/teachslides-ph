@@ -1,4 +1,4 @@
-import { approachById, subjectById } from './curriculum.js';
+import { approachById, subjectById, TERMS } from './curriculum.js';
 import { uid } from './utils.js';
 
 // ---------------------------------------------------------------------------
@@ -104,7 +104,9 @@ function normalizedInput(input = {}) {
   const subject = subjectById(input.subject);
   const approach = approachById(input.approach);
   const gradeLevel = Number(input.gradeLevel) || 10;
-  const quarter = Number(input.quarter) || 1;
+  const term = input.term || 'term1';
+  const termData = TERMS.find((t) => t.id === term) || TERMS[0];
+  const quarter = termData.id === 'term1' ? 1 : termData.id === 'term2' ? 2 : 4;
   const slideCount = Math.min(20, Math.max(8, Number(input.slideCount) || 12));
   const language = ['en', 'fil', 'bilingual'].includes(input.language) ? input.language : 'en';
   return {
@@ -114,6 +116,8 @@ function normalizedInput(input = {}) {
     approach,
     approachId: approach.id,
     gradeLevel,
+    term,
+    termData,
     quarter,
     slideCount,
     language,
@@ -948,10 +952,17 @@ export function generateOfflineDeck(input) {
     `Grade ${ctx.gradeLevel} • Quarter ${ctx.quarter} • ${ctx.subject.label}`,
     `Baitang ${ctx.gradeLevel} • Ika-${ctx.quarter} Markahan • ${ctx.subject.label}`
   );
+  const termLabel = ctx.tx(
+    ctx.termData.short,
+    ctx.termData.short.replace('Term ', 'Ika-')
+  );
   return {
     id: uid(),
     title: ctx.topic,
     subtitle: subjectLine,
+    term: ctx.term,
+    termLabel: ctx.termData.label,
+    subtitle2: termLabel,
     subject: ctx.subjectId,
     subjectLabel: ctx.subject.label,
     gradeLevel: ctx.gradeLevel,
@@ -969,6 +980,7 @@ export function generateOfflineDeck(input) {
       schoolName: ctx.schoolName,
       region: ctx.region,
       topic: ctx.topic,
+      term: ctx.term,
     },
     createdAt: now,
     updatedAt: now,

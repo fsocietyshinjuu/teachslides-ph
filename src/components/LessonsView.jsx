@@ -139,6 +139,7 @@ export default function LessonsView({
                     <span>{lesson.slideCount} slides</span>
                   </div>
                   <div className="lesson-meta" style={{ marginTop: 4 }}>
+                    <span>Term {lesson.termLabel || '—'}</span>
                     <span>Updated {formatDate(lesson.updatedAt)}</span>
                   </div>
                 </div>

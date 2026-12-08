@@ -13,7 +13,7 @@ import {
   BookOpenCheck,
 } from 'lucide-react';
 import SlideCanvas from './SlideCanvas.jsx';
-import { APPROACHES, GRADE_LEVELS, LANGUAGES, SUBJECTS, subjectById } from '../lib/curriculum.js';
+import { APPROACHES, GRADE_LEVELS, LANGUAGES, SUBJECTS, TERMS, subjectById } from '../lib/curriculum.js';
 import { THEMES, getTheme } from '../lib/themes.js';
 import { providerById } from '../lib/providers.js';
 
@@ -23,6 +23,7 @@ export default function CreateView({ settings, onGenerate, onOpenSettings }) {
     subject: 'science',
     gradeLevel: 10,
     quarter: 1,
+    term: 'term1',
     slideCount: settings?.defaultSlideCount || 12,
     language: settings?.defaultLanguage || 'bilingual',
     approach: '5e',
@@ -46,6 +47,8 @@ export default function CreateView({ settings, onGenerate, onOpenSettings }) {
     () => ({
       title: form.topic.trim() || 'Photosynthesis and Food Security',
       subtitle: `A Grade ${form.gradeLevel} ${subject.label} lesson • Quarter ${form.quarter}`,
+      term: form.term,
+      subtitle2: `Term ${TERMS.find((t) => t.id === form.term)?.short}`,
       subject: form.subject,
       subjectLabel: subject.label,
       gradeLevel: form.gradeLevel,
@@ -190,6 +193,25 @@ export default function CreateView({ settings, onGenerate, onOpenSettings }) {
                     </option>
                   ))}
                 </select>
+              </div>
+
+              <div className="field">
+                <label htmlFor="term">Term</label>
+                <select
+                  id="term"
+                  className="select"
+                  value={form.term}
+                  onChange={(event) => set('term', event.target.value)}
+                >
+                  {TERMS.map((t) => (
+                    <option value={t.id} key={t.id}>
+                      {t.label}
+                    </option>
+                  ))}
+                </select>
+                <div className="field-hint">
+                  {TERMS.find((term) => term.id === form.term)?.hint}
+                </div>
               </div>
 
               <div className="field">

@@ -26,6 +26,7 @@ function summaryFromDeck(deck, saved) {
     id: deck.id,
     title: deck.title || 'Untitled lesson',
     subtitle: deck.subtitle || '',
+    term: deck.term || 'term1',
     subject: deck.subject,
     subjectLabel: deck.subjectLabel,
     gradeLevel: deck.gradeLevel,

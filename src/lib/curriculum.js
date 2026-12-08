@@ -57,6 +57,12 @@ export const LANGUAGES = [
 
 export const GRADE_LEVELS = [7, 8, 9, 10, 11, 12];
 
+export const TERMS = [
+  { id: 'term1', label: 'Term 1 (Q1–Q2)', short: 'Term 1' },
+  { id: 'term2', label: 'Term 2 (Q3)', short: 'Term 2' },
+  { id: 'term3', label: 'Term 3 (Q4)', short: 'Term 3' },
+];
+
 export function subjectById(id) {
   return SUBJECTS.find((subject) => subject.id === id) || SUBJECTS[SUBJECTS.length - 1];
 }

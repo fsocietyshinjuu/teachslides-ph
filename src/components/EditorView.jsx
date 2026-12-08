@@ -230,6 +230,8 @@ export default function EditorView({
             <span>·</span>
             <span>{deck.slides.length} slides</span>
             <span>·</span>
+            <span>Term {deck.termLabel || '—'}</span>
+            <span>·</span>
             <span className={`save-state ${saveState}`}>
               <span className="dot" />
               {saveLabel}
